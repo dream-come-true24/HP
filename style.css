@@ -84,6 +84,11 @@ a {
     font-weight: 700;
     color: #111827;
 }
+@media (max-width: 380px) {
+    .header__logo {
+        font-size: 1rem;
+    }
+}
 .header__logo-mark {
     width: 32px;
     height: 32px;
@@ -105,10 +110,11 @@ a {
     .header__nav {
         display: flex;
         align-items: center;
-        gap: 1.5rem;
+        gap: 0.5rem;
         font-size: 0.875rem;
         font-weight: 500;
         color: var(--color-text-light);
+        white-space: nowrap;
     }
     .header__nav a:hover {
         color: var(--color-primary);
@@ -129,6 +135,12 @@ a {
     }
 }
 
+@media (min-width: 1152px) {
+    .header__nav {
+        gap: 1.5rem;
+    }
+}
+
 /* モバイルメニューボタン */
 .header__menu-toggle {
     display: block;
@@ -138,6 +150,11 @@ a {
     border: none;
     cursor: pointer;
     padding: 0.5rem;
+}
+.header__menu-toggle svg {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
 }
 @media (min-width: 1024px) {
     .header__menu-toggle { display: none; }
@@ -168,6 +185,10 @@ a {
     font-weight: 500;
     border-bottom: 1px solid #e5e7eb;
     color: var(--color-text);
+}
+.mobile-nav a[aria-current="page"] {
+    color: var(--color-primary-hover);
+    font-weight: 700;
 }
 
 /* ==========================================================================

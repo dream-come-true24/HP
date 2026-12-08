@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <title>管理費表について｜Dream come true協同組合</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+        name="description"
+        content="Dream come true協同組合の外国人技能実習制度に関する監理費表です。費用の内訳、金額、備考をご確認いただけます。"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .fee-table-hint {
+            display: none;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+        }
+
+        @media (width < calc(61rem + 2px)) {
+            .fee-table-hint {
+                display: block;
+            }
+        }
+
+        .fee-table-scroll {
+            overflow-x: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            background: var(--color-bg-white);
+        }
+
+        .fee-table-scroll:focus-visible {
+            outline: 2px solid var(--color-primary-hover);
+            outline-offset: 2px;
+        }
+
+        .fee-table {
+            width: 100%;
+            min-width: 58rem;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .fee-table th,
+        .fee-table td {
+            padding: 0.75rem;
+            border: 1px solid #dbe3ec;
+            vertical-align: middle;
+            text-align: left;
+        }
+
+        .fee-table th {
+            font-weight: 500;
+        }
+
+        .fee-table thead th {
+            background: var(--color-secondary);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .fee-table th[scope="rowgroup"] {
+            background: #f8fafc;
+            font-weight: 700;
+        }
+
+        .fee-table td.fee-amount {
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .fee-table .fee-subtotal {
+            background: #f8fafc;
+        }
+
+        .fee-table tfoot {
+            background: var(--color-secondary);
+            font-weight: 700;
+        }
+
+        .fee-table tfoot th {
+            font-weight: inherit;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header__inner l-container">
+        <a href="index.html" class="header__logo">
+            <div class="header__logo-mark">D</div>
+            <span>Dream come true協同組合</span>
+        </a>
+
+        <nav class="header__nav">
+            <a href="about.html">組合について</a>
+            <a href="ginou-jisshu.html">技能実習制度</a>
+            <a href="ikusei-shuro.html">育成就労制度</a>
+            <a href="join.html">加入案内</a>
+            <a href="flow.html">受入れの流れ</a>
+            <a href="management-fees.html" class="current" aria-current="page">管理費表</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html" class="header__cta">お問い合わせ</a>
+        </nav>
+
+        <button class="header__menu-toggle" aria-label="メニューを開く" aria-controls="mobileNav" aria-expanded="false" onclick="toggleMobileNav()">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav" inert>
+        <div class="flex flex-col space-y-1">
+            <a href="about.html" onclick="toggleMobileNav()">組合について</a>
+            <a href="ginou-jisshu.html" onclick="toggleMobileNav()">技能実習制度</a>
+            <a href="ikusei-shuro.html" onclick="toggleMobileNav()">育成就労制度</a>
+            <a href="join.html" onclick="toggleMobileNav()">加入案内</a>
+            <a href="flow.html" onclick="toggleMobileNav()">受入れの流れ</a>
+            <a href="management-fees.html" onclick="toggleMobileNav()" aria-current="page">管理費表</a>
+            <a href="faq.html" onclick="toggleMobileNav()">FAQ</a>
+            <a href="contact.html" onclick="toggleMobileNav()" class="text-blue-600 font-bold">お問い合わせ</a>
+            <a href="news.html" onclick="toggleMobileNav()">お知らせ</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="py-16 bg-sky">
+        <div class="l-container text-center">
+            <h1 class="text-3xl sm:text-4xl font-extrabold mb-4 text-gray-900">管理費表について</h1>
+            <p class="text-gray-600 text-lg">外国人技能実習制度の受入れにかかる監理費をご案内します。</p>
+        </div>
+    </section>
+
+    <section class="l-section">
+        <div class="l-container">
+            <div class="text-center mb-8">
+                <h2 id="fee-table-title" class="text-2xl md:text-3xl font-bold mb-2 text-gray-900">外国人技能実習制度　監理費表</h2>
+                <p class="text-gray-600">監理団体名：Dream come true 協同組合</p>
+            </div>
+
+            <p class="fee-table-hint">表は左右にスクロールできます。</p>
+            <div class="fee-table-scroll" role="region" aria-labelledby="fee-table-title" tabindex="0">
+                <!-- 金額を改定するときは、金額欄の数値と該当する小計・合計・備考を更新してください。 -->
+                <table class="fee-table" aria-labelledby="fee-table-title">
+                    <thead>
+                        <tr>
+                            <th scope="col">監理費の種類</th>
+                            <th scope="col">種別</th>
+                            <th scope="col">監理費の種類</th>
+                            <th scope="col">監理費<br>（1人合計額）</th>
+                            <th scope="col">監理費<br>（技能実習生１人当たり）</th>
+                            <th scope="col">備考</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="rowgroup" rowspan="5">職業紹介費（※）</th>
+                            <th scope="row">人件費</th>
+                            <td>募集及び選抜に要する人件費</td>
+                            <td class="fee-amount">¥20,000</td>
+                            <td class="fee-amount">¥20,000</td>
+                            <td>人件費に係る費用配賦表による。</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">交通費</th>
+                            <td>募集及び選抜に要する交通費</td>
+                            <td class="fee-amount">¥12,000</td>
+                            <td class="fee-amount">¥12,000</td>
+                            <td>年間交通費÷技能実習生数</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" rowspan="2">外国の送出機関へ支払う費用</th>
+                            <td>送出機関との連絡・協議に要する費用</td>
+                            <td class="fee-amount">¥20,000</td>
+                            <td class="fee-amount">¥20,000</td>
+                            <td>年間費用÷技能実習生数</td>
+                        </tr>
+                        <tr>
+                            <td>外国の送出機関へ支払う費用</td>
+                            <td class="fee-amount">¥60,000</td>
+                            <td class="fee-amount">¥60,000</td>
+                            <td>協定書参照　5,000円×12か月</td>
+                        </tr>
+                        <tr class="fee-subtotal">
+                            <th scope="row" colspan="2">小計</th>
+                            <td class="fee-amount">¥112,000</td>
+                            <td class="fee-amount">¥112,000</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <th scope="rowgroup" rowspan="7">講習費（※）</th>
+                            <th scope="row">施設使用料</th>
+                            <td>施設使用料</td>
+                            <td class="fee-amount">¥20,000</td>
+                            <td class="fee-amount">¥20,000</td>
+                            <td>施設使用料÷受講者数</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" rowspan="2">講師及び通訳への謝金</th>
+                            <td>講師謝金</td>
+                            <td class="fee-amount">¥27,000</td>
+                            <td class="fee-amount">¥27,000</td>
+                            <td>講師謝金÷受講者数</td>
+                        </tr>
+                        <tr>
+                            <td>通訳謝金</td>
+                            <td class="fee-amount">¥15,000</td>
+                            <td class="fee-amount">¥15,000</td>
+                            <td>通訳謝金÷受講者数</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">教材費</th>
+                            <td>教材費</td>
+                            <td class="fee-amount">¥5,000</td>
+                            <td class="fee-amount">¥5,000</td>
+                            <td>実費</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">技能実習生に支給する手当</th>
+                            <td>講習手当</td>
+                            <td class="fee-amount">¥80,000</td>
+                            <td class="fee-amount">¥80,000</td>
+                            <td>実費</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">その他</th>
+                            <td>その他（健康診断）（入国前講習委託費）</td>
+                            <td class="fee-amount">¥31,000</td>
+                            <td class="fee-amount">¥31,000</td>
+                            <td>健康診断11,000円/入国前講習委託費20,000円</td>
+                        </tr>
+                        <tr class="fee-subtotal">
+                            <th scope="row" colspan="2">小計</th>
+                            <td class="fee-amount">¥178,000</td>
+                            <td class="fee-amount">¥178,000</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <th scope="rowgroup" rowspan="4">監査指導費</th>
+                            <th scope="row">人件費</th>
+                            <td>監査に要する人件費</td>
+                            <td class="fee-amount">¥50,000</td>
+                            <td class="fee-amount">¥50,000</td>
+                            <td>人件費に係る費用配賦表による。</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">交通費</th>
+                            <td>監査に要する交通費</td>
+                            <td class="fee-amount">¥15,000</td>
+                            <td class="fee-amount">¥15,000</td>
+                            <td>年間交通費÷技能実習生数</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">その他</th>
+                            <td>その他（通訳謝金）</td>
+                            <td class="fee-amount">¥15,000</td>
+                            <td class="fee-amount">¥15,000</td>
+                            <td></td>
+                        </tr>
+                        <tr class="fee-subtotal">
+                            <th scope="row" colspan="2">小計</th>
+                            <td class="fee-amount">¥80,000</td>
+                            <td class="fee-amount">¥80,000</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <th scope="rowgroup" rowspan="4">その他諸経費</th>
+                            <th scope="row">渡航費</th>
+                            <td>技能実習生渡航に要する費用</td>
+                            <td class="fee-amount">¥80,000</td>
+                            <td class="fee-amount">¥80,000</td>
+                            <td>実費</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">試験等の費用</th>
+                            <td>技能検定試験・日本語能力試験の費用</td>
+                            <td class="fee-amount">¥64,000</td>
+                            <td class="fee-amount">¥64,000</td>
+                            <td>技能検定試験２回・日本語能力試験１回分</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">保険料</th>
+                            <td>技能実習生総合保険</td>
+                            <td class="fee-amount">¥26,000</td>
+                            <td class="fee-amount">¥26,000</td>
+                            <td>37ヶ月分</td>
+                        </tr>
+                        <tr class="fee-subtotal">
+                            <th scope="row" colspan="2">小計</th>
+                            <td class="fee-amount">¥170,000</td>
+                            <td class="fee-amount">¥169,000</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row" colspan="3">合　計</th>
+                            <td class="fee-amount">¥540,000</td>
+                            <td class="fee-amount">¥540,000</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="mt-4 space-y-2 text-sm text-gray-600">
+                <p>※金額については例示であり、費用については適切に精算し実費を徴収します。</p>
+                <p>※技能実習生１人当たりの職業紹介費は雇用関係の成立のあっせんに係る事務が生じた技能実習生数に基づき計上する。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-blue-600 text-white text-center">
+        <div class="l-container">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">監理費に関するお問い合わせ</h2>
+            <p class="mb-8 text-blue-100 max-w-2xl mx-auto text-lg">費用の詳細や受入れに関するご相談は、お問い合わせフォームからご連絡ください。</p>
+            <a href="contact.html" class="btn bg-white text-blue-600 hover:bg-gray-100 border-none shadow-lg">
+                監理費について相談する
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer__top l-container">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="md:col-span-2 footer__brand">
+                <div class="footer__logo">
+                    <div class="footer__logo-mark">D</div>
+                    <span>Dream come true協同組合</span>
+                </div>
+                <p class="text-sm opacity-80 leading-relaxed">
+                    友情が照らす未来へ。<br>
+                    日本と世界を、やさしく力強くつないでいく。
+                </p>
+            </div>
+
+            <div>
+                <h4 class="footer__nav-title">メニュー</h4>
+                <ul class="footer__nav-list text-sm space-y-2">
+                    <li><a href="about.html">組合について</a></li>
+                    <li><a href="ginou-jisshu.html">技能実習制度</a></li>
+                    <li><a href="ikusei-shuro.html">育成就労制度</a></li>
+                    <li><a href="join.html">加入案内</a></li>
+                    <li><a href="flow.html">受入れの流れ</a></li>
+                    <li><a href="management-fees.html" aria-current="page">管理費表</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="news.html">お知らせ</a></li>
+                    <li><a href="contact.html">お問い合わせ</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer__nav-title">所在地</h4>
+                <p class="text-sm font-bold text-white mt-2">本部</p>
+                <p class="text-sm opacity-80">沖縄県那覇市三原1‐18‐25‐1104</p>
+
+                <p class="text-sm font-bold text-white mt-4">東京オフィス</p>
+                <p class="text-sm opacity-80">東京都新宿区高田馬場1丁目28-10<br>パンフォーレ三慶ビル1階</p>
+
+                <p class="text-xs opacity-60 mt-4">監理団体許可番号：許2412000064</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <p>&copy; Dream come true協同組合 All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    function toggleMobileNav() {
+        var nav = document.getElementById('mobileNav');
+        var isOpen = nav.classList.toggle('open');
+        var btn = document.querySelector('.header__menu-toggle');
+        nav.inert = !isOpen;
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+        if (isOpen) {
+            btn.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>';
+            document.body.style.overflow = 'hidden';
+        } else {
+            btn.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>';
+            document.body.style.overflow = '';
+        }
+    }
+</script>
+
+</body>
+</html>
