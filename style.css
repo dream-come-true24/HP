@@ -135,7 +135,13 @@ a {
     }
 }
 
-@media (min-width: 1152px) {
+@media (1024px <= width < 1152px) {
+    .header__nav:has(+ .header__menu-toggle) {
+        display: none;
+    }
+}
+
+@media (min-width: 1280px) {
     .header__nav {
         gap: 1.5rem;
     }
@@ -156,7 +162,7 @@ a {
     width: 1.5rem;
     height: 1.5rem;
 }
-@media (min-width: 1024px) {
+@media (min-width: 1152px) {
     .header__menu-toggle { display: none; }
 }
 
